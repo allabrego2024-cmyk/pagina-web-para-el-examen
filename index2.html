@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo del saber - Tu Tienda de Libros</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- PANEL PRINCIPAL (VIDEO DE FONDO) -->
+    <!-- ============================================ -->
+    <div class="contenedor-video-fondo">
+        <video autoplay muted loop playsinline>
+            <source src="video(1).mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="panel-principal" id="panelPrincipal">
+        <div class="text-content">
+            <h1 class="title">Sistemas de Realidad Virtual, Entretenimiento</h1>
+            <h2 class="subtitle">Educacion y Computacion movil</h2>
+            <p class="description"></p>
+        </div>
+        
+        <button class="btn-avanzar" onclick="avanzarAlCatalogo()">
+            <span>AVANZAR</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANEL SECUNDARIO (CATÁLOGO Y MÁS) -->
+    <!-- ============================================ -->
+    <div class="contenedor-principal" id="panelInicial" style="display: none;">
+        
+        <!-- Encabezado FIJO -->
+        <header class="encabezado">
+            <div class="logo">
+                <h1><i class="fas fa-book-open"></i> Mundo del saber</h1>
+            </div>
+            <nav class="navegacion">
+                <ul>
+                    <li><a href="#inicio" class="activo">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Sección Hero -->
+        <section class="hero" id="inicio">
+            <div class="contenido-hero">
+                <h2>Descubre Tu Próxima Lectura</h2>
+                <p>Los mejores best sellers y novedades literarias te esperan</p>
+                <button class="boton-neon" onclick="document.getElementById('catalogo').scrollIntoView({behavior: 'smooth'})">
+                    Ver Catálogo
+                </button>
+            </div>
+        </section>
+
+        <!-- Catálogo de Libros -->
+        <section class="catalogo" id="catalogo">
+            <h2 class="titulo-seccion">Libros Destacados</h2>
+            <div class="grid-libros" id="gridLibros">
+                
+                <div class="tarjeta-libro">
+                    <img src="mascara.png" alt="Sistemas de realidad virtual" class="imagen-libro">
+                    <div class="informacion-libro">
+                        <h3 class="titulo-libro">Sistemas de realidad virtual</h3>
+                        <button class="boton-investigacion" onclick="verInvestigacion(1)">
+                            <i class="fas fa-search"></i> Ver Investigación
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-libro">
+                    <img src="entretenimiento.png" alt="entretenimiento" class="imagen-libro">
+                    <div class="informacion-libro">
+                        <h3 class="titulo-libro">Entretenimiento</h3>
+                        <button class="boton-investigacion" onclick="verInvestigacion(2)">
+                            <i class="fas fa-search"></i> Ver Investigación
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-libro">
+                   <video src="portada.mp4" autoplay muted loop alt="computacionmovil" class="imagen-libro"></video>
+                    <div class="informacion-libro">
+                        <h3 class="titulo-libro">Educacion <br>(usando tecnologia)</h3>
+                        <button class="boton-investigacion" onclick="verInvestigacion(3)">
+                            <i class="fas fa-search"></i> Ver Investigación
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-libro">
+                    <img src="computacion-movil_07.jpg" alt="entretenimiento" class="imagen-libro">
+                    <div class="informacion-libro">
+                        <h3 class="titulo-libro">computacion movil</h3>
+                        <button class="boton-investigacion" onclick="verInvestigacion(4)">
+                            <i class="fas fa-search"></i> Ver Investigación
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sobre Nosotros -->
+        <section class="nosotros" id="nosotros">
+            <h2 class="titulo-seccion">Sobre Nosotros</h2>
+            <div class="contenido-nosotros">
+                <p>Somos tu librería de confianza con los mejores best sellers de 2024-2025. 
+                Ofrecemos una amplia selección de novelas, ensayos, y literatura de todos los géneros.</p>
+                <div class="caracteristicas">
+                    <div class="caracteristica">
+                        <i class="fas fa-truck"></i>
+                        <h4>Envío Gratis</h4>
+                        <p>En pedidos superiores a €25</p>
+                    </div>
+                    <div class="caracteristica">
+                        <i class="fas fa-undo"></i>
+                        <h4>Devolución Fácil</h4>
+                        <p>30 días para devolver</p>
+                    </div>
+                    <div class="caracteristica">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Pago Seguro</h4>
+                        <p>100% protegido</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="contacto" id="contacto">
+            <h2 class="titulo-seccion">Contacto</h2>
+            <form class="formulario-contacto">
+                <input type="text" placeholder="Tu Nombre" required>
+                <input type="email" placeholder="Tu Email" required>
+                <textarea placeholder="Tu Mensaje" rows="5" required></textarea>
+                <button type="submit" class="boton-neon">Enviar Mensaje</button>
+            </form>
+        </section>
+
+        <!-- Pie de Página -->
+        <footer class="pie-pagina">
+            <div class="contenido-pie">
+                <div class="columna-pie">
+                    <h3>Mundo del saber</h3>
+                    <p>Tu tienda de libros online con los mejores precios y envíos rápidos.</p>
+                </div>
+                <div class="columna-pie">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#catalogo">Catálogo</a></li>
+                    </ul>
+                </div>
+                <div class="columna-pie">
+                    <h3>Síguenos</h3>
+                    <div class="redes-sociales">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Mundo del saber. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANEL 1: SISTEMAS DE REALIDAD VIRTUAL -->
+    <!-- ============================================ -->
+    <div class="formatodlelcontendor panel-investigacion" id="panel1" style="display: none;">
+        <div class="cabecera-imagen">
+            <img src="mascara.png" alt="Realidad Virtual">
+        </div>
+        <div class="contenido-principal">
+            <button class="btn-volver" onclick="volverInicio()">← Volver</button>
+
+            <section class="seccion-lectura">
+                <h2>Sistemas de Realidad Virtual</h2>
+                <p>
+                    La <strong>"Realidad Virtual" (RV)</strong> es una tecnología emergente que consiste en la inmersión total 
+                    de los usuarios en un entorno simulado, generado por computadora. A diferencia de las interfaces 
+                    tradicionales, la RV busca envolver los sentidos para crear la ilusión de presencia física.
+                </p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>¿Cómo funciona un Sistema de RV?</h2>
+                <p>Para que un sistema de realidad virtual funcione, se requiere hardware y software especializado:</p>
+                <ul>
+                    <li><strong>Cascos o Visores (HMD):</strong> Pantallas estereoscópicas.</li>
+                    <li><strong>Sistemas de Seguimiento (Tracking):</strong> Sensores de movimiento.</li>
+                    <li><strong>Controladores Interactivos:</strong> Mandos para manipulación.</li>
+                    <li><strong>Software:</strong> Motores gráficos como Unity o Unreal.</li>
+                </ul>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>3. Aplicaciones y Ejemplos Reales</h2>
+                <p>La RV se aplica en medicina (cirugía), educación, arquitectura, aviación y turismo cultural.</p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Multimedia: Experiencia RV</h2>
+                <div class="contenedor-videos">
+                    <div class="tarjeta-video">
+                        <h3>Como se ve dentro de la mascara</h3>
+                        <video width="100%" height="auto" style="aspect-ratio: 16/9;" controls preload="none">
+                            <source src="dentro de la mascara.mp4" type="video/mp4">
+                            Tu navegador no soporta el video.
+                        </video>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Multimedia: Experiencia RV</h2>
+                <div class="tarjeta-video">
+                    <h3>Video con la máscara puesta</h3>
+                    <video width="100%" height="auto" style="aspect-ratio: 16/9;" controls preload="none">
+                        <source src="con la mascara.mp4" type="video/mp4">
+                        Tu navegador no soporta el video.
+                    </video>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>5. Imágenes</h2>
+                <div class="contenedor-imagenes">
+                    <div class="tarjeta-imagen">
+                        <img src="realidad virtual5.jfif" alt="Tracking en RV" class="imagen-estatica">
+                        <h3>Seguimiento de movimientos</h3>
+                    </div>
+                    <div class="tarjeta-imagen">
+                        <img src="realidad virtual4.jpeg" alt="Visor RV" class="imagen-estatica">
+                        <h3>Visor moderno</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>7. Ventajas y Desafíos</h2>
+                <p>✅ <strong>Ventajas:</strong> Entornos seguros y aprendizaje experiencial.</p>
+                <p>⚠️ <strong>Desafíos:</strong> Costos elevados y posible mareo (cinetosis).</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANEL 2: ENTRETENIMIENTO -->
+    <!-- ============================================ -->
+    <div class="formatodlelcontendor panel-investigacion" id="panel2" style="display: none;">
+        <div class="cabecera-imagen">
+            <img src="entretenimiento.png" alt="Entretenimiento">
+        </div>
+        <div class="contenido-principal">
+            <button class="btn-volver" onclick="volverInicio()">← Volver</button>
+
+            <section class="seccion-lectura">
+                <h2>Entretenimiento</h2>
+                <p>
+                    El entretenimiento moderno ha experimentado una transformación radical, dejando atrás los modelos unidireccionales tradicionales para convertirse en un ecosistema digital, interactivo y omnipresente. Impulsado por la potencia de las computadoras, la ubicuidad de los teléfonos inteligentes (smartphones) y la conectividad de alta velocidad (5G/6G), el entretenimiento tecnológico abarca desde videojuegos y streaming hasta redes sociales y música digital. Para el año 2026, este sector no solo domina la industria del ocio, sino que redefine cómo consumimos cultura, nos relacionamos y descubrimos nuevos intereses.
+                </p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Pilares del Entretenimiento Tecnológico</h2>
+                <p><strong>A. Videojuegos y Gaming Móvil:</strong> Los teléfonos inteligentes se han consolidado como la principal plataforma de juego a nivel global. El mercado de mobile gaming fue valorado en aproximadamente $144,000-165,000 millones en 2025, con proyecciones de superar los $196,000 millones en 2026. Servicios como Xbox Cloud Gaming o GeForce Now permiten ejecutar títulos de consola o PC de alta gama directamente en un teléfono, eliminando la barrera del hardware costoso.</p>
+                <p><strong>B. Streaming de Audio y Video:</strong> Las plataformas de contenido bajo demanda (SVOD) y la música en streaming han reemplazado a la televisión lineal y a los formatos físicos. La hiperpersonalización musical gracias a algoritmos de recomendación permite descubrir fácilmente propuestas underground y artistas emergentes.</p>
+                <p><strong>C. Redes Sociales y Contenido de Formato Corto:</strong> Plataformas como TikTok, Instagram Reels y YouTube Shorts se han convertido en la principal fuente de entretenimiento diario para miles de millones de usuarios, ofreciendo dosis rápidas de comedia, educación, música o lifestyle.</p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Multimedia: Experiencia Entretenimiento</h2>
+                <div class="contenedor-videos">
+                    <div class="tarjeta-video">
+                        <h3>Video sobre entretenimiento digital</h3>
+                        <video width="100%" height="auto" style="aspect-ratio: 16/9;" controls preload="none">
+                            <source src="entretenimiento-educativo.mp4" type="video/mp4">
+                            Tu navegador no soporta el video.
+                        </video>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Multimedia: Experiencia Entretenimiento</h2>
+                <div class="tarjeta-video">
+                    <h3>Video sobre IA en entretenimiento</h3>
+                    <video width="100%" height="auto" style="aspect-ratio: 16/9;" controls preload="none">
+                        <source src="video-IA.mp4" type="video/mp4">
+                        Tu navegador no soporta el video.
+                    </video>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Imágenes</h2>
+                <div class="contenedor-imagenes">
+                    <div class="tarjeta-imagen">
+                        <img src="El_entretenimiento3.jpg" alt="Imagen de entretenimiento" class="imagen-estatica">
+                        <h3>Gráfico sobre entretenimiento digital</h3>
+                    </div>
+                    <div class="tarjeta-imagen">
+                        <img src="entreteniemiento1.jfif" alt="Grupo de entretenimiento" class="imagen-estatica">
+                        <h3>Grupo de trabajo en entretenimiento</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Ventajas y Desafíos</h2>
+                <p>✅ <strong>Ventajas:</strong> Democratización del acceso al entretenimiento, personalización de experiencias, nuevos modelos de negocio (freemium, suscripciones), creación de nuevas profesiones (desarrollador RV, creador de contenido).</p>
+                <p>⚠️ <strong>Desafíos:</strong> Saturación y fatiga digital, privacidad de datos por hiperpersonalización, brecha digital en acceso a internet de alta calidad, impacto en salud visual y mental.</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANEL 3: EDUCACIÓN -->
+    <!-- ============================================ -->
+    <div class="formatodlelcontendor panel-investigacion" id="panel3" style="display: none;">
+        <div class="cabecera-imagen">
+            <img src="educacion-tecnologica.jpeg" alt="Educación">
+        </div>
+        <div class="contenido-principal">
+            <button class="btn-volver" onclick="volverInicio()">← Volver</button>
+
+            <section class="seccion-lectura">
+                <h2>Educación (usando tecnología)</h2>
+                <p>
+                    La Tecnología Educativa (EdTech) ha dejado de ser un complemento opcional para convertirse en la columna vertebral de los sistemas de aprendizaje modernos. Impulsada por la omnipresencia de los teléfonos inteligentes (smartphones), la potencia de las computadoras personales y la conectividad de alta velocidad, la educación tecnológica ha evolucionado desde simples digitalizaciones de libros de texto hacia ecosistemas de aprendizaje híbridos, personalizados y accesibles desde cualquier lugar. Para el año 2026, el objetivo principal de la tecnología en la educación no es reemplazar al docente, sino potenciar sus capacidades y democratizar el acceso al conocimiento.
+                </p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Pilares Tecnológicos de la Educación Moderna</h2>
+                <p><strong>A. Aprendizaje Móvil (m-learning):</strong> El teléfono inteligente se ha consolidado como el dispositivo educativo más democrático y utilizado a nivel global. El 94% de la Generación Z utiliza sus teléfonos con fines educativos, y este formato puede mejorar las tasas de retención de información hasta en un 45% comparado con métodos tradicionales.</p>
+                <p><strong>B. Inteligencia Artificial en el Aula:</strong> Los algoritmos de IA analizan el ritmo, los errores y las fortalezas de cada estudiante para adaptar el contenido en tiempo real, actuando como tutores virtuales. Además, herramientas de IA generativa asisten a los profesores en la creación de planes de estudio y calificaciones.</p>
+                <p><strong>C. Plataformas en la Nube y LMS:</strong> Sistemas como Google Classroom, Canvas o Moodle son el centro de operaciones de instituciones educativas, permitiendo la centralización de recursos y la colaboración en tiempo real.</p>
+                <p><strong>D. Gamificación:</strong> La incorporación de mecánicas de juego (puntos, insignias, tablas de clasificación) en entornos no lúdicos ha demostrado ser altamente efectiva para aumentar la motivación intrínseca y reducir la deserción en cursos en línea.</p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Multimedia: Experiencia Educación</h2>
+                <div class="contenedor-videos">
+                    <div class="tarjeta-video">
+                        <h3>Video sobre educación tecnológica</h3>
+                        <video width="100%" height="auto" style="aspect-ratio: 16/9;" controls preload="none">
+                            <source src="educacion con la tecnologia1.mp4" type="video/mp4">
+                            Tu navegador no soporta el video.
+                        </video>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Multimedia: Experiencia Educación</h2>
+                <div class="tarjeta-video">
+                    <h3>Video sobre IA en educación</h3>
+                    <video width="100%" height="auto" style="aspect-ratio: 16/9;" controls preload="none">
+                        <source src="educacion con la tecnologia2.mp4" type="video/mp4">
+                        Tu navegador no soporta el video.
+                    </video>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Imágenes y movimiento</h2>
+                <div class="contenedor-imagenes">
+                    <div class="tarjeta-imagen">
+                        <img src="educacion con la tecnologia.jfif" alt="Imagen de educación" class="imagen-estatica">
+                        <h3>Educación y tecnología</h3>
+                    </div>
+                    <div class="tarjeta-imagen">
+                        <img src="educacion con la tecnologia2.jpg" alt="Grupo educativo" class="imagen-estatica">
+                        <h3>Grupo de estudio</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Ventajas y Desafíos</h2>
+                <p>✅ <strong>Ventajas:</strong> Aprendizaje personalizado y adaptativo, acceso universal al conocimiento, mejor retención de información, automatización de tareas administrativas para docentes.</p>
+                <p>⚠️ <strong>Desafíos:</strong> Brecha digital y exclusión por falta de dispositivos/conectividad, privacidad de datos de menores, integridad académica frente a IA generativa, necesidad de capacitación docente en competencia digital.</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANEL 4: COMPUTACIÓN MÓVIL -->
+    <!-- ============================================ -->
+    <div class="formatodlelcontendor panel-investigacion" id="panel4" style="display: none;">
+        <div class="cabecera-imagen">
+            <img src="computacion-movil_07.jpg" alt="Computación Móvil">
+        </div>
+        <div class="contenido-principal">
+            <button class="btn-volver" onclick="volverInicio()">← Volver</button>
+
+            <section class="seccion-lectura">
+                <h2>Computación Móvil</h2>
+                <p>
+                    La computación móvil se define como la capacidad de procesar, transmitir y recibir datos, voz y video a través de dispositivos portátiles sin depender de una conexión física fija. Para el año 2026, este concepto ha trascendido la noción tradicional de "telefonía inteligente". El dispositivo móvil (smartphone, tableta o wearable) se ha consolidado como el centro neurálgico de la vida digital, actuando como una extensión cognitiva del usuario y el punto de acceso principal a servicios financieros, educativos, laborales y de ocio.
+                </p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Componentes y Tendencias Clave</h2>
+                <p><strong>Hardware Avanzado:</strong> Los dispositivos actuales integran Sistemas en un Chip (SoC) que incluyen Unidades de Procesamiento Neuronal (NPU) dedicadas a la Inteligencia Artificial. Además, pantallas plegables y dispositivos de doble pantalla han madurado, ofreciendo versatilidad entre portabilidad y productividad.</p>
+                <p><strong>Software y Sistemas Operativos:</strong> Android e iOS han evolucionado hacia una mayor integración con IA generativa, funciones de privacidad reforzadas y la consolidación de Progressive Web Apps (PWA).</p>
+                <p><strong>Conectividad Ubicua:</strong> La madurez de redes 5G-Advanced y el despliegue inicial de Wi-Fi 7 garantizan anchos de banda masivos y latencia ultrabaja. La conectividad satelital directa se ha estandarizado como función de seguridad.</p>
+                <p><strong>Tendencias 2025-2026:</strong> IA en el dispositivo (On-Device AI), Edge Computing, sostenibilidad y economía circular, baterías reemplazables y ciclos de software extendidos.</p>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Imágenes y movimiento</h2>
+                <div class="contenedor-imagenes">
+                    <div class="tarjeta-imagen">
+                        <img src="computacion-movil_07.jpg" alt="Imagen de computación móvil" class="imagen-estatica">
+                        <h3>Dispositivos móviles modernos</h3>
+                    </div>
+                    <div class="tarjeta-imagen">
+                        <img src="computacion-moviel.jpeg" alt="Computación móvil" class="imagen-estatica">
+                        <h3>Tendencias en computación móvil</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-lectura">
+                <h2>Ventajas y Desafíos</h2>
+                <p>✅ <strong>Ventajas:</strong> Acceso ubicua a servicios, democratización del emprendimiento (e-commerce desde el móvil), productividad flexible, interfaces más naturales, sostenibilidad con economía circular.</p>
+                <p>⚠️ <strong>Desafíos:</strong> Ciberseguridad (malware, phishing), obsolescencia y residuos electrónicos, salud digital (fatiga visual, trastornos del sueño), privacidad de datos biométricos y financieros.</p>
+            </section>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>
